@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carta a los Reyes Magos</title>
+<meta name="claude:search" content="Una carta interactiva a los Reyes Magos: un sobre dirigido a Oriente que se abre al tocarlo y despliega un papiro con dibujos de los regalos. Al pulsar cada dibujo aparece su descripción, requisitos, precio aproximado y enlaces de compra. Un botón con una interrogación esconde un regalo sorpresa. Lista de deseos ilustrada, con un desierto al anochecer, camellos y una estrella.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b353c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Carta a SS. MM. los Reyes Magos">
+<meta property="og:description" content="Toca la carta para abrirla">
+<meta property="og:url" content="https://jorhaland.github.io/carta-reyes-magos/">
+<meta property="og:image" content="https://jorhaland.github.io/carta-reyes-magos/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;0,700;1,400&family=Almendra:wght@700&family=Caveat:wght@600;700&display=swap">
+<style>
+:root{--ink:#3b2416;--pap:#ecd29c;--red:#a32638;--teal:#0d4a50}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:#0b353c}
+body{margin:0;color-scheme:light;color:var(--ink);font:17px/1.5 Alegreya,Georgia,serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h1,h2{font-family:Almendra,Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+#sky{position:fixed;inset:0;z-index:-1;background:linear-gradient(#0b353c,#17606a 40%,#e79a7c 74%,#f6c69a);overflow:hidden}
+#sky svg{position:absolute;left:0;width:100%}
+#stars{top:0;height:62%}#dunes{bottom:0;height:40%}
+.tw{animation:tw 3.5s ease-in-out infinite alternate}@keyframes tw{from{opacity:.35}}
+
+@media(min-width:640px){#dunes{height:37.5vw!important;bottom:-10vw!important}}
+/* sobre */
+#cover{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:120px 16px 34vh}
+#env{position:relative;width:min(88vw,440px);aspect-ratio:3/2;border:0;padding:0;background:none;animation:bob 4s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-8px)}}
+#env svg{display:block;width:100%;height:100%;overflow:visible}
+.face,.face>*{position:absolute;inset:0}
+.shadow{position:absolute;inset:6% 3% -5%;background:#0b353c66;border-radius:12px}
+#flap{transform-origin:50% 0;z-index:3}#pocket{z-index:2}#seal{z-index:4}
+#slip{inset:5% 6% 6%!important;z-index:1;background:var(--pap);border:2px solid #b98d4c;border-radius:3px;background-image:repeating-linear-gradient(#0000 0 15px,#9c713a55 15px 17px);box-shadow:inset 0 0 0 14px var(--pap)}
+#hint{margin:0;font:700 28px/1.1 Caveat,cursive;color:#fff;text-shadow:0 2px 8px #0b353c;text-align:center}
+
+/* papiro */
+#scroll{padding:28px 10px 34vh;max-width:680px;margin:auto}
+.rod{position:relative;z-index:2;height:34px;margin:0 2px;border-radius:9px;background:linear-gradient(#f3dfb0,#d9b673 45%,#9b6f35);box-shadow:0 7px 9px -3px #3b241688}
+.rod::before,.rod::after{content:"";position:absolute;top:5px;width:16px;height:24px;border-radius:6px;background:linear-gradient(#c94a55,var(--red) 50%,#6d1523)}
+.rod::before{left:-9px}.rod::after{right:-9px}
+#roll{display:grid;grid-template-rows:0fr;transition:grid-template-rows 1.8s cubic-bezier(.4,0,.2,1);margin:-8px 14px}
+#roll.on{grid-template-rows:1fr}
+#roll>div{overflow:hidden}
+#paper{padding:46px 24px 50px;background:
+ repeating-linear-gradient(0deg,#a8783614 0 1px,#0000 1px 5px),
+ repeating-linear-gradient(90deg,#a8783622 0 2px,#0000 2px 9px,#fff3 9px 10px,#0000 10px 23px),
+ radial-gradient(circle at 12% 18%,#b9803a55,#0000 26%),radial-gradient(circle at 90% 62%,#b9803a4d,#0000 30%),
+ linear-gradient(90deg,#cda260,var(--pap) 9% 91%,#cda260)}
+#paper h1{font-size:clamp(34px,9.5vw,50px);color:var(--red)}
+#paper p{max-width:34em;margin:14px 0;font-size:18px}
+#gifts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;margin:26px -8px;padding:0;list-style:none}
+#gifts button{width:100%;height:100%;border:0;background:none;padding:6px 2px;display:flex;flex-direction:column;align-items:center;transition:transform .2s}
+#gifts li:nth-child(odd){transform:rotate(-2.5deg)}#gifts li:nth-child(even){transform:rotate(2deg) translateY(16px)}
+#gifts button:hover{transform:scale(1.05)}#gifts button:active{transform:scale(.95)}
+#gifts svg{width:100%;max-width:240px;height:auto}
+#gifts span{font:700 25px/1.05 Caveat,cursive;border-bottom:2px solid var(--red);padding-bottom:2px}
+.sign{font:700 42px/1 Caveat,cursive!important;text-align:right;padding-right:12px}
+.fold{display:block;margin:28px auto 0;min-height:46px;padding:8px 20px;border:2px solid var(--ink);border-radius:8px;background:none;font-weight:700}
+
+#myst{display:grid;place-items:center;width:84px;height:84px;margin:34px auto 0;border:3px solid #ffd77a;border-radius:50%;background:radial-gradient(circle at 35% 28%,#c94a55,var(--red) 50%,#5e101d);color:#ffe9b0;font:700 52px/1 Almendra,serif;box-shadow:0 5px 14px #3b241699;animation:pul 1.9s ease-in-out infinite alternate}
+@keyframes pul{to{transform:scale(1.09) rotate(5deg);box-shadow:0 5px 30px #a32638}}
+#veil{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:20px;background:#061d21;color:#fff}
+#whis{margin:0;min-height:2.3em;font:700 34px/1.1 Caveat,cursive;text-align:center;text-wrap:balance}
+#spot{position:relative;width:min(80vw,340px);aspect-ratio:200/170;display:grid;place-items:center;background:radial-gradient(closest-side,#ffd77a88,#0000)}
+#spot>*{grid-area:1/1}#q{font:700 130px/1 Almendra,serif;color:#ffd77a}
+#goat{width:100%;opacity:0}#goat svg{width:100%;height:auto;display:block;overflow:visible}
+.hop{animation:hop .55s cubic-bezier(.3,0,.5,1) infinite alternate;transform-origin:50% 90%}
+@keyframes hop{from{transform:translateY(5px) scaleY(.95)}to{transform:translateY(-15px) rotate(-4deg)}}
+
+/* ficha */
+dialog{width:min(100%,560px);max-width:none;max-height:92vh;max-height:92dvh;margin:auto auto 0;padding:0;border:0;border-radius:22px 22px 0 0;background:#fbf0d6;color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#0b353ccc}
+dialog[open]{animation:up .32s ease-out}@keyframes up{from{transform:translateY(60px);opacity:0}}
+@media(min-width:700px){dialog{margin:auto;border-radius:22px}}
+#pic{background:#e9c98a;text-align:center;padding:18px 60px 10px}
+#pic svg{width:min(100%,290px);height:auto;max-height:34vh}
+#x{position:sticky;top:12px;float:right;margin:12px 12px -56px 0;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:var(--ink);color:#fff;font:26px/1 sans-serif}
+.in{padding:20px 22px 24px}
+.in h2{font-size:34px;color:var(--red)}
+.in p{margin:10px 0}
+.in h3{font-size:19px;margin:18px 0 4px}
+.in ul{margin:0;padding-left:20px}.in li{padding:2px 0}.in li::marker{color:var(--red)}
+.price{font:700 34px/1.1 Almendra,serif}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;margin-top:10px;padding:9px 18px;border-radius:10px;background:var(--red);color:#fff;font-weight:700;font-size:18px;line-height:1.2;text-decoration:none}
+.buy.b{background:var(--teal)}.buy:hover{filter:brightness(1.12)}
+.buy::after{content:"→"}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.nav button{min-height:44px;border:0;background:none;padding:6px 0;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<div id="sky" aria-hidden="true">
+<svg id="stars" viewBox="-400 0 1200 500" preserveAspectRatio="xMidYMin slice"><g id="dots" fill="#fff"></g>
+<path d="M300 62 L150 4 L292 78Z" fill="#fff" opacity=".28"/><path d="M300 62 L190 40 L294 74Z" fill="#fff" opacity=".4"/>
+<g fill="#fff6d8"><circle cx="302" cy="70" r="26" opacity=".18"/><path d="M302 34 L308 62 L336 70 L308 78 L302 112 L296 78 L268 70 L296 62Z"/><path d="M302 70m-15-15 L302 63 L317 55 L309 70 L317 85 L302 77 L287 85 L295 70Z"/></g></svg>
+<svg id="dunes" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice">
+<defs><g id="cam"><g stroke="#33202b" stroke-width="5" stroke-linecap="round" fill="none"><path d="M38 70L34 108M46 70L49 108M76 70L73 108M85 68L91 108"/><path d="M28 60C22 66 25 76 22 84" stroke-width="3"/></g>
+<path fill="#33202b" d="M28 62C28 48 40 46 48 46 52 34 66 34 70 46 80 46 88 52 92 60 98 58 100 44 102 34 103 26 110 24 118 28 124 30 122 36 116 36 112 36 111 38 110 44 108 62 100 74 86 76 70 80 46 80 36 76 30 74 28 68 28 62Z"/>
+<path d="M44 48C49 28 54 21 61 20 69 22 74 36 77 52 66 60 52 58 44 48Z" fill="currentColor"/><path d="M61 20C69 22 74 36 77 52L68 56C70 40 67 28 61 20Z" fill="#fff" opacity=".22"/>
+<circle cx="61" cy="15" r="6.5" fill="#6d4034"/><path d="M54 11L52 1 58 6 61 0 64 6 70 1 68 11Z" fill="#ffd77a"/></g></defs>
+<path d="M0 130C120 80 210 95 330 125S600 60 800 120V300H0Z" fill="#d98263"/>
+<path d="M0 190C160 120 260 165 400 172S640 130 800 170V300H0Z" fill="#c0604c"/>
+<path d="M400 172C520 178 640 130 800 170V300H560C520 240 470 200 400 172Z" fill="#a84d42"/>
+<use href="#cam" transform="translate(238 88) scale(.82)" color="#2f8a86"/><use href="#cam" transform="translate(350 91) scale(.82)" color="#b32a42"/><use href="#cam" transform="translate(462 86) scale(.82)" color="#e3a23e"/>
+<path d="M0 240C140 200 260 225 400 238S660 205 800 235V300H0Z" fill="#83363a"/></svg></div>
+
+<main>
+<section id="cover">
+<button id="env" aria-label="Abrir la carta dirigida a SS. MM. los Reyes Magos, Oriente">
+<span class="shadow"></span>
+<span class="face" id="front"><svg viewBox="0 0 420 280"><rect width="420" height="280" rx="8" fill="#f7e8c8"/><path d="M0 272V8a8 8 0 0 1 8-8h404a8 8 0 0 1 8 8v264a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8Z" fill="none" stroke="#c79c5b" stroke-width="2"/>
+<path d="M12 268V12H408V268Z" fill="none" stroke="#a32638" stroke-width="5" stroke-dasharray="20 14"/><path d="M12 268V12H408V268Z" fill="none" stroke="#17606a" stroke-width="5" stroke-dasharray="10 24" stroke-dashoffset="-22"/>
+<g transform="rotate(3 348 74)"><rect x="312" y="32" width="72" height="86" fill="#fff" stroke="#c79c5b" stroke-width="3" stroke-dasharray="4 3"/><rect x="319" y="39" width="58" height="72" fill="#a32638"/><path d="M328 88L324 58 337 70 348 50 359 70 372 58 368 88Z" fill="#ffd77a"/><path d="M328 92h40v7h-40z" fill="#ffd77a"/><circle cx="348" cy="78" r="4" fill="#17606a"/></g>
+<g fill="none" stroke="#3b2416" stroke-width="2" opacity=".55"><circle cx="290" cy="68" r="27"/><circle cx="290" cy="68" r="19"/><path d="M225 56q8-6 16 0t16 0M225 68q8-6 16 0t16 0M225 80q8-6 16 0t16 0M316 58q8-6 16 0t16 0M317 70q8-6 16 0t16 0"/></g>
+<g font-family="Caveat,cursive" font-weight="700" fill="#3b2416"><text x="36" y="58" font-size="22">Urgente</text><text x="210" y="174" font-size="38" text-anchor="middle">SS. MM. Los Reyes Magos</text><text x="210" y="226" font-size="42" text-anchor="middle">Oriente</text></g><path d="M130 239q80 -9 160 0" stroke="#a32638" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span>
+<span class="face" id="back" hidden><svg viewBox="0 0 420 280"><rect width="420" height="280" rx="8" fill="#b98d52"/></svg>
+<span id="slip"></span>
+<svg id="pocket" viewBox="0 0 420 280"><path d="M0 4L214 156 0 280Z" fill="#ecd6aa"/><path d="M420 4L206 156 420 280Z" fill="#e4cb9a"/><path d="M4 280L196 140Q210 130 224 140L416 280Z" fill="#f7e8c8" stroke="#c79c5b" stroke-width="2"/></svg>
+<svg id="flap" viewBox="0 0 420 280"><path d="M4 0H416L226 158Q210 170 194 158Z" fill="#fbefd4" stroke="#c79c5b" stroke-width="2"/></svg>
+<svg id="seal" viewBox="0 0 420 280"><path d="M210 120c12-6 22 2 30 8s12 18 8 28-4 22-16 26-20 8-32 2-26-8-28-22 0-22 10-32 18-10 28-10Z" fill="#a32638"/><circle cx="210" cy="152" r="23" fill="#c23a4b"/><path d="M197 162L194 142 203 150 210 138 217 150 226 142 223 162Z" fill="#7d1828"/></svg></span>
+</button>
+<p id="hint">Toca la carta para abrirla</p>
+</section>
+
+<section id="scroll" hidden>
+<div class="rod"></div>
+<div id="roll"><div><div id="paper">
+<h1 id="hi" tabindex="-1">Queridos Reyes Magos:</h1>
+<p>Estos son los regalos que me gustaría recibir este año. Pulsad en cada dibujo para ver los detalles.</p>
+<ul id="gifts"></ul>
+<p style="margin-top:44px">Por el momento, eso es todo. ¡Buen viaje desde Oriente!</p>
+<p class="sign">Jorge</p>
+<button id="myst" aria-label="Un misterio: pulsa para descubrirlo" aria-haspopup="dialog">?</button>
+<button class="fold" id="fold">Guardar la carta en el sobre</button>
+</div></div></div>
+<div class="rod"></div>
+</section>
+</main>
+<div id="veil" hidden role="status"><p id="whis"></p><div id="spot"><b id="q">?</b><div id="goat"></div></div></div>
+
+<dialog id="dlg" aria-labelledby="dt"><button id="x" aria-label="Cerrar">×</button><div id="pic"></div><div class="in" id="info"></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const S='stroke="#3b2416" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const svg=s=>`<svg viewBox="0 0 200 170" aria-hidden="true">${s}</svg>`;
+const shade=(w=78,y=152)=>`<ellipse cx="100" cy="${y}" rx="${w}" ry="8" fill="#7a4d1f" opacity=".3"/>`;
+
+const boot=shade(82,150)+`<g ${S}>
+<g fill="#d9d4cb">${[50,68,86,124,143,162].map(x=>`<path d="M${x-7} 130H${x+7}L${x+4} 148H${x-4}Z"/>`).join('')}</g>
+<path d="M46 24C58 16 84 16 94 25 95 48 104 64 124 74 150 85 182 88 187 110 189 122 180 127 170 127H46C34 127 34 112 38 98 46 74 48 50 46 24Z" fill="#2b2930"/>
+<path d="M46 24C58 16 84 16 94 25 95 36 97 44 100 51 82 58 62 57 47 50 48 42 47 32 46 24Z" fill="#4b4854"/>
+<path d="M57 22L58 51M68 20V54M80 20L83 53" stroke-width="2"/>
+<path d="M35 120C80 126 140 126 188 114 190 130 180 134 168 134H48C36 134 33 128 35 120Z" fill="#c23a4b"/></g>
+<path d="M44 108C78 112 96 92 108 66L118 73C112 98 88 118 56 118Z" fill="#fff"/>
+<path d="M104 60L122 62M110 68L130 68M119 75L139 73M130 80L149 77" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<path d="M150 90C166 93 176 99 180 107" stroke="#77737f" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+
+const cp='M44 128C70 128 74 118 62 104 34 72 60 30 100 30S168 60 150 92 82 122 66 92 74 44 104 46 144 74 130 92 98 100 100 78 122 58 156 40';
+const cable=shade(74,152)+`<g fill="none" stroke-linecap="round"><path d="${cp}" stroke="#3b2416" stroke-width="12"/><path d="${cp}" stroke="#2f7f86" stroke-width="7"/><path d="${cp}" stroke="#a9dcd8" stroke-width="1.6" stroke-dasharray="4 5"/></g>
+<g ${S}><rect x="4" y="121" width="16" height="14" rx="5" fill="#e6e2d8"/><rect x="17" y="115" width="34" height="26" rx="6" fill="#55525e"/>
+<g transform="rotate(-24 156 40)"><path d="M180 26H196V48L190 54H180Z" fill="#e6e2d8"/><rect x="146" y="20" width="36" height="40" rx="6" fill="#55525e"/></g></g>
+<g font-family="Alegreya,serif" font-weight="700" fill="#3b2416" font-size="14"><text x="8" y="160">USB-C</text><text x="138" y="16" text-anchor="end">DisplayPort</text></g>`;
+
+const bk=(x,y,w,h,c,t)=>`<g ${S}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${c}"/><path d="M${x+11} ${y}v${h}M${x+w-11} ${y}v${h}" stroke="#ffe3a0" stroke-width="3"/></g><path d="M${x+3} ${y+h-5}h${w-6}" stroke="#000" opacity=".22" stroke-width="6"/><text x="${x+w/2}" y="${y+h/2+4.5}" text-anchor="middle" font-family="Alegreya,serif" font-weight="700" font-size="13" fill="#fff">${t}</text>`;
+const books=shade(84,150)+bk(18,122,164,27,'#a32638','Barbarians at the Gate')+bk(30,96,146,26,'#17606a','When Genius Failed')+bk(22,71,142,25,'#b4591f','Venture Deals')+
+`<g ${S}><path d="M98 62C82 48 56 46 36 52L42 16C62 10 84 14 100 28 116 14 138 10 158 16L164 52C144 46 116 48 98 62Z" fill="#fff8e6"/><path d="M36 52L34 60C58 56 82 58 99 70 116 58 142 56 166 60L164 52C142 46 116 48 99 62 84 48 58 46 36 52Z" fill="#a32638"/><path d="M100 28L99 62"/><path d="M52 24C66 22 78 26 88 34M50 34C64 32 76 36 87 44M112 34C122 26 134 22 148 24M113 44C124 36 136 32 150 34" stroke-width="2" fill="none"/></g>`;
+
+const game=shade(84,152)+`<g ${S}>
+<g transform="rotate(-16 60 50)"><rect x="38" y="10" width="44" height="64" rx="5" fill="#fff8e6"/><circle cx="60" cy="36" r="10" fill="#e3a23e"/></g>
+<g transform="rotate(-2 90 40)"><rect x="70" y="6" width="44" height="64" rx="5" fill="#fff8e6"/><path d="M92 20l5 10 11 1-8 8 2 11-10-5-10 5 2-11-8-8 11-1Z" fill="#c23a4b"/></g>
+<g transform="rotate(13 130 40)"><rect x="106" y="8" width="44" height="64" rx="5" fill="#fff8e6"/><path d="M128 20l-11 18h9l-4 16 14-20h-9l5-14Z" fill="#2f7f86"/></g>
+<path d="M18 60L30 48H186L176 60Z" fill="#3a8d92"/><path d="M176 60L186 48V138L176 150Z" fill="#0b353c"/><rect x="18" y="60" width="158" height="90" rx="3" fill="#17606a"/></g>
+<path d="M22 116C40 104 52 122 70 114S96 126 112 118 150 124 172 110V146H22Z" fill="#e79a5c"/><path d="M34 134C62 112 92 146 146 122" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 6"/>
+<path d="M150 124c-9-12-12-16-12-22a12 12 0 0 1 24 0c0 6-3 10-12 22Z" fill="#c23a4b" stroke="#3b2416" stroke-width="2.5"/><circle cx="150" cy="102" r="4" fill="#fff"/><circle cx="34" cy="134" r="5" fill="#fff" stroke="#3b2416" stroke-width="2"/>
+<g font-family="Alegreya,serif" font-weight="700" fill="#fff"><text x="28" y="84" font-size="22">Jet Lag</text><text x="28" y="101" font-size="14" fill="#ffd77a">Expert Mode</text></g>`;
+
+const bag=shade(66,154)+`<g ${S}><path d="M80 26C80 4 120 4 120 26" fill="none" stroke-width="7"/>
+<path d="M50 92C34 94 32 104 34 142H52ZM150 92C166 94 168 104 166 142H148Z" fill="#0f474e"/>
+<path d="M48 66C48 34 66 20 100 20S152 34 152 66V138C152 148 146 152 136 152H64C54 152 48 148 48 138Z" fill="#2f7f86"/>
+<path d="M58 72C58 44 72 32 100 32S142 44 142 72" fill="none" stroke="#ffe3a0"/><path d="M142 72v9" stroke="#c23a4b" stroke-width="5"/>
+<path d="M66 60H134V84C134 90 130 92 126 92H74C70 92 66 90 66 84Z" fill="#256b72"/><path d="M72 68H124" stroke="#ffe3a0"/><path d="M124 68v8" stroke="#c23a4b" stroke-width="5"/>
+<path d="M60 104H140V136C140 142 136 144 130 144H70C64 144 60 142 60 136Z" fill="#17606a"/><path d="M66 113H128" stroke="#ffe3a0"/><path d="M128 113v9" stroke="#c23a4b" stroke-width="5"/></g>
+<path d="M140 44C146 54 147 62 147 74V134" stroke="#0b353c" stroke-width="6" opacity=".35" fill="none"/>
+<g fill="#7fc4d6" ${S} stroke-width="2">${[[24,40],[176,34],[16,74],[186,72]].map(([x,y])=>`<path d="M${x} ${y-12}c7 9 9 12 9 16a9 9 0 0 1-18 0c0-4 2-7 9-16Z"/>`).join('')}</g>`;
+
+const nb=(r,c,t)=>`<g transform="rotate(${r} 100 90)"><g ${S}><path d="M60 22H156V148H60Z" fill="#fff8e6"/><rect x="54" y="18" width="98" height="126" rx="5" fill="${c}"/><rect x="74" y="38" width="66" height="44" rx="2" fill="#fff8e6"/></g><g font-family="Alegreya,serif" font-weight="700" font-size="14" fill="#3b2416" text-anchor="middle"><text x="107" y="57">${t[0]}</text><text x="107" y="73">${t[1]}</text></g><g fill="none" stroke="#3b2416" stroke-width="3">${[...Array(10)].map((_,i)=>`<path d="M64 ${28+i*11.6}C44 ${20+i*11.6} 42 ${36+i*11.6} 60 ${32+i*11.6}"/>`).join('')}</g></g>`;
+const note=shade(70,156)+`<g transform="translate(18 0)">${nb(11,'#17606a',['',''])}</g><g transform="translate(-14 2)">${nb(-6,'#a32638',['Private','Equity'])}</g>`;
+
+const goat=shade(52,156)+`<g class="hop"><g ${S}>
+<path d="M66 100L46 122L52 138L62 135L58 123L80 110ZM84 106L74 130L84 143L92 138L86 129L98 110Z" fill="#dccdb0"/>
+<path d="M120 104L132 122L126 140L136 142L144 121L134 98ZM132 98L152 110L156 128L166 126L163 104L142 90Z" fill="#f6ecd8"/>
+<path d="M52 138L62 135L63 143L53 146ZM84 143L92 138L96 146L87 150ZM126 140L136 142L135 150L124 148ZM156 128L166 126L169 134L158 136Z" fill="#3b2416"/>
+<path d="M56 76C46 72 42 62 46 54 54 56 62 62 66 70Z" fill="#fff8e6"/>
+<path d="M56 84C60 66 84 66 104 68 116 66 122 56 126 46L152 58C152 78 148 98 134 106 114 116 82 116 68 110 56 106 53 94 56 84Z" fill="#fff8e6"/>
+<path d="M70 72C82 66 98 70 98 82S82 98 74 92 62 78 70 72Z" fill="#b98052" stroke="none"/>
+<path d="M130 24C126 14 128 8 133 4 135 12 138 17 141 22ZM146 22C145 12 149 6 155 4 154 13 155 18 156 24Z" fill="#a98a63"/>
+<path d="M122 34C108 28 100 34 96 42 106 48 116 46 124 42Z" fill="#b98052"/>
+<path d="M122 40C122 24 138 18 150 20 162 22 166 32 172 42 180 48 182 58 174 63 164 68 152 66 142 66 130 64 122 54 122 40Z" fill="#fff8e6"/>
+<path d="M150 25C164 22 174 26 178 34 170 40 160 38 152 33Z" fill="#b98052"/>
+<path d="M152 66C152 74 156 78 160 80 163 75 164 71 163 66Z" fill="#fff8e6"/>
+<path d="M162 57C168 60 173 59 176 56" fill="none"/></g>
+<ellipse cx="149" cy="43" rx="6" ry="7" fill="#3b2416"/><circle cx="151" cy="40" r="2.2" fill="#fff"/><circle cx="174" cy="49" r="2" fill="#3b2416"/><ellipse cx="146" cy="55" rx="6" ry="3.5" fill="#e79a7c" opacity=".7"/>
+<path d="M126 66C134 74 144 76 151 74" stroke="#a32638" stroke-width="7" fill="none" stroke-linecap="round"/><g ${S} stroke-width="2"><path d="M132 78H156V92H132Z" fill="#ffd77a"/></g><text x="144" y="88.5" text-anchor="middle" font-family="Alegreya,serif" font-weight="700" font-size="7" fill="#3b2416">Walter</text></g>`;
+
+const G=[
+{t:'Botas de fútbol',d:boot,p:'Unas botas de fútbol.',r:['Marca Puma, talla 42','Gama Elite, o Pro en su defecto (las otras se rompen en dos días)','Con tobillera','Suela AG o FG/AG','Color negro, si es posible'],e:'50 a 100 €',l:[['Comprar opción 1: Future 8 Ultimate','https://www.sportsdirect.es/puma-mens-future-8-ultimate-ag-firm-ground-football-boots-203249#colcode=20324913'],['Comprar opción 2: Future 8 Pro','https://www.sportsdirect.es/puma-future-8-pro-artificial-ground-football-boots-203608#colcode=20360840']]},
+{t:'Cable USB-C a DisplayPort',d:cable,p:'Un cable para conectar el portátil al monitor, mejor que el HDMI normal y corriente.',r:['Mínimo 2 metros de longitud'],e:'20 €',l:[['Comprar en Amazon','https://www.amazon.es/UGREEN-DisplayPort-Thunderbolt-Compatible-MacBook/dp/B0C4DB8MLL?th=1']]},
+{t:'Libros',d:books,p:'Libros, no tiene más historia (bueno, algo espero que sí xd). Se puede elegir de la lista o uno diferente fuera de ella.',h:'Algunos que quiero (sin ordenar)',r:['<i>Barbarians at the Gate</i>, de Burrough y Helyar (en inglés)','<i>When Genius Failed</i>, de Roger Lowenstein (en inglés)','<i>Financial Statement Analysis</i>, de Fridson y Alvarez (última edición, en inglés)','<i>Venture Deals</i>, de Feld y Mendelson (última edición, en inglés)','<i>Nunca te pares</i>, de Phil Knight (en español)','<i>Mala sangre</i>, de John Carreyrou (en español)','<i>Liar’s Poker</i>, de Michael Lewis (en inglés)','<i>The Little Book of Valuation</i>, de Damodaran (última edición, en inglés)']},
+{t:'Juego de mesa',d:game,p:'Ampliación (otra) del juego de mesa de Jet Lag.',r:['Versión Expert Mode'],e:'24 €',l:[['Comprar en la tienda de Nebula','https://store.nebula.tv/collections/jetlag/products/jet-lag-the-game-expert-mode-expansion-pack']]},
+{t:'Mochila',d:bag,p:'Mochila para clase, que la mía está reventada.',r:['Mínimo 45 cm de alto y 30 cm de ancho (para que entre el portátil)','Impermeable','Varios bolsillos de diferentes tamaños']},
+{t:'Libros impresos',d:note,p:'Más libros, estos impresos y encuadernados. Son los dos PDF de aquí abajo.',r:['Mi único requisito es que Sus Majestades se comuniquen y no cometan el mismo error que el año anterior'],e:'15 € los dos',n:'En Copistería Low Cost es mucho más barato.',l:[['Encargar en Copistería Low Cost','https://copisterialowcost.online/'],['PDF 1: Mastering Private Equity','https://drive.google.com/file/d/1n5WxgHzIZ4SIViK4nUCMtBYwqe44dVTd/view?usp=drive_link',1],['PDF 2: Private Equity in Action','https://drive.google.com/file/d/1zsRZRYShX--mZRgfWRxjRpa4ejzQWql4/view?usp=drive_link',1]]}
+];
+const W={t:'Una cabra',d:goat,p:'Una cabra, de mascota.',r:['Se llamará Walter, aunque ya tenga nombre','Que sea bebé','Que salte'],e:'Y yo que sé'};
+
+$('dots').innerHTML=[...Array(170)].map((_,i)=>{const a=i*741.7%1200-400,b=(i*i*31+i*53)%430;return `<circle cx="${a}" cy="${b}" r="${.7+i%4*.4}" ${i%5?'opacity=".7"':`class="tw" style="animation-delay:-${i%7}s"`}/>`}).join('');
+$('gifts').innerHTML=G.map((g,i)=>`<li><button data-i="${i}" aria-haspopup="dialog">${svg(g.d)}<span>${g.t}</span></button></li>`).join('');
+
+const dlg=$('dlg');let cur=0;
+const show=i=>{const w=i==='w';cur=w?'w':(i+G.length)%G.length;const g=w?W:G[cur],nx=w?0:G[(cur+1)%G.length],pv=w?0:G[(cur+G.length-1)%G.length];
+ $('pic').innerHTML=svg(g.d);
+ $('info').innerHTML=`<h2 id="dt">${g.t}</h2><p>${g.p}</p><h3>${g.h||'Requisitos'}</h3><ul>${g.r.map(r=>`<li>${r}</li>`).join('')}</ul>`+
+ (g.e?`<h3>Precio aproximado</h3><div class="price">${g.e}</div>`:'')+(g.n?`<p>${g.n}</p>`:'')+
+ (g.l||[]).map(([t,u,b])=>`<a class="buy${b?' b':''}" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')+
+ (w?'':`<div class="nav"><button data-go="-1" aria-label="Anterior: ${pv.t}">Anterior</button><button data-go="1" aria-label="Siguiente: ${nx.t}">Siguiente</button></div>`);
+ dlg.scrollTop=0};
+$('gifts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.i);dlg.showModal();dlg.scrollTop=0;document.documentElement.style.overflow='hidden'});
+$('info').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){show(cur+ +b.dataset.go);$('x').focus()}});
+$('x').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{document.documentElement.style.overflow='';(cur==='w'?$('myst'):$('gifts').querySelector(`[data-i="${cur}"]`)).focus({preventScroll:true})});
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const go=(el,k,ms,ease='ease-in-out')=>{if(calm)return Promise.resolve();el.animate(k,{duration:ms,easing:ease,fill:'forwards'});return new Promise(r=>setTimeout(r,ms))};
+const env=$('env');let busy=false;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+$('goat').innerHTML=svg(goat);
+$('myst').onclick=async()=>{if(busy)return;busy=true;
+ const v=$('veil'),q=$('q'),k=$('goat'),t=$('whis');document.documentElement.style.overflow='hidden';
+ t.textContent='';v.hidden=false;v.getAnimations().forEach(a=>a.cancel());
+ await go(v,[{opacity:0},{opacity:1}],500);
+ for(const m of ['Hay un último regalo…','Uno del que nadie se atreve a hablar…']){t.textContent=m;go(t,[{opacity:0},{opacity:1}],450);go(q,[{transform:'scale(.9)'},{transform:'scale(1.12) rotate(5deg)'},{transform:'scale(.95) rotate(-5deg)'}],1500);await wait(1700)}
+ t.textContent='';
+ await go(q,[{transform:'scale(1)',opacity:1},{transform:'rotate(540deg) scale(2.2)',opacity:0}],650,'ease-in');q.style.opacity=0;
+ k.style.opacity=1;t.textContent='¡UNA CABRA!';
+ go(k,[{transform:'translateY(70px) scale(.2)'},{transform:'translateY(-34px) scale(1.12)',offset:.6},{transform:'none'}],700,'ease-out');
+ await wait(2100);
+ show('w');dlg.showModal();dlg.scrollTop=0;v.hidden=true;q.style.opacity='';k.style.opacity='';
+ for(const e of [q,k,t])e.getAnimations().forEach(a=>a.cancel());busy=false};
+env.onclick=async()=>{if(busy)return;busy=true;$('hint').style.visibility='hidden';env.style.animation='none';
+ await go(env,[{transform:'scaleX(1)'},{transform:'scaleX(0)'}],280,'ease-in');
+ $('front').hidden=true;$('back').hidden=false;
+ await go(env,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],300,'ease-out');
+ await go($('seal'),[{transform:'scale(1)',opacity:1},{transform:'scale(1.25)',opacity:0}],320);
+ await go($('flap'),[{transform:'scaleY(1)'},{transform:'scaleY(0)'}],260,'ease-in');
+ $('flap').style.zIndex=0;
+ await go($('flap'),[{transform:'scaleY(0)'},{transform:'scaleY(-1)'}],260,'ease-out');
+ await go($('slip'),[{transform:'none'},{transform:'translateY(-72%)'}],700);
+ await go($('cover'),[{opacity:1},{opacity:0}],300);
+ $('cover').hidden=true;$('scroll').hidden=false;scrollTo(0,0);
+ $('roll').offsetHeight;$('roll').classList.add('on');$('hi').focus({preventScroll:true});busy=false};
+$('hi').style.outline='none';
+$('fold').onclick=()=>{$('scroll').hidden=true;$('roll').classList.remove('on');$('cover').hidden=false;
+ for(const i of ['env','seal','flap','slip','cover'])$(i).getAnimations().forEach(a=>a.cancel());
+ $('flap').style.zIndex='';$('front').hidden=false;$('back').hidden=true;env.style.animation='';$('hint').style.visibility='';scrollTo(0,0);env.focus({preventScroll:true})};
+}
+</script></body></html>
